@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11081f">
+  <title>Проекты zdkrr — Шипастая цитадель</title>
+  <meta name="description" content="Шипастая цитадель — браузерная игра от zdkrr. Собери свой билд и выживи на арене.">
+  <meta property="og:image" content="../avatar.png">
+  <link rel="icon" href="../avatar.png">
+  <link rel="preload" href="../latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../liquid-glass.min.js"></script>
+  <script defer src="../site.js"></script>
+</head>
+<body data-glass-source="#wall">
+  <div id="wall" aria-hidden="true"><div class="wave"></div><div class="haze"></div><div class="ribbon"></div></div>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.5 5V4.5A2.5 2.5 0 0 0 13 2H5a3 3 0 0 0-3 3v8a2.5 2.5 0 0 0 2.5 2.5H5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <main>
+    <div class="topbar">
+      <button type="button" class="orb palette" data-glass="button" aria-label="Сменить цвет фона" title="Сменить цвет фона">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20c1.7 0 2.5-1.6 1.6-3a2.32 2.32 0 0 1 2-3.6H18c2.6 0 4-2.1 4-4.4 0-5-4.7-9-10-9Z"/><g stroke="none" fill="currentColor"><circle cx="6.5" cy="12" r="1.4"/><circle cx="9.4" cy="7.5" r="1.4"/><circle cx="14.6" cy="7.2" r="1.4"/><circle cx="17.8" cy="11.1" r="1.4"/></g></svg>
+      </button>
+      <nav class="site-nav" data-glass="panel" aria-label="Навигация по сайту">
+        <a href="../">zdkrr</a>
+        <a href="../zcore/">zCore</a>
+        <a href="../projects/" aria-current="page">Проекты</a>
+      </nav>
+      <button type="button" class="orb share" data-glass="button" aria-label="Поделиться страницей" title="Поделиться страницей">
+        <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
+      </button>
+    </div>
+    <div id="page-content">
+      <header class="project-hero"><h1>Проекты</h1></header>
+      <article class="section game" aria-labelledby="game-title">
+        <div class="section-backdrop" aria-hidden="true"></div>
+        <div class="game-art"><img src="../projects/crown.svg" alt="" width="68" height="68"></div>
+        <h2 id="game-title">Шипастая цитадель</h2>
+        <p>Собери свой билд, продержись на арене до выхода босса и победи его.</p>
+        <a class="play" data-effect="button" href="https://thorn-citadel.fabrika.page/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>Играть
+        </a>
+      </article>
+    </div>
+    <footer><button type="button" class="top">В начало</button></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog>
+    <form method="dialog"><button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <h2>Поделиться</h2>
+    <input aria-label="Ссылка" readonly>
+    <button class="save">Скопировать ссылку</button>
+  </dialog>
+</body>
+</html>
