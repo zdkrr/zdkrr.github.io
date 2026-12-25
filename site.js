@@ -64,6 +64,16 @@ document.addEventListener('click', event => {
 const main = one('main');
 const content = one('#page-content');
 const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)');
+function updateNavIndicator() {
+  const nav = document.querySelector('.site-nav');
+  const active = nav?.querySelector('a[aria-current="page"]');
+  if (!nav || !active) return;
+  const navRect = nav.getBoundingClientRect();
+  const linkRect = active.getBoundingClientRect();
+  nav.style.setProperty('--nav-left', (linkRect.left - navRect.left) + 'px');
+  nav.style.setProperty('--nav-width', linkRect.width + 'px');
+}
+window.addEventListener('resize', updateNavIndicator, {passive:true});
 function animatePage(render) {
   if (prefersReduced.matches) { render(); return; }
   content.classList.remove('page-enter');
@@ -119,6 +129,7 @@ content.addEventListener('click', event => {
   queueMicrotask(() => pending.click());
 }, true);
 watchEffects();
+updateNavIndicator();
 // Resolve persistent links once so history changes work under any repository name.
 const siteRoot = new URL('.', document.currentScript.src);
 const routes = ['', 'zcore/', 'projects/'].map(path => new URL(path,siteRoot).pathname);
@@ -154,6 +165,7 @@ async function navigate(url, push) {
         else link.removeAttribute('aria-current');
       }
       content.innerHTML = page.html;
+      updateNavIndicator();
       window.scrollTo({top:0,left:0,behavior:'instant'});
       watchEffects();
     });
