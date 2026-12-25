@@ -63,6 +63,18 @@ document.addEventListener('click', event => {
 
 const main = one('main');
 const content = one('#page-content');
+const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)');
+function animatePage(render) {
+  if (prefersReduced.matches) { render(); return; }
+  content.classList.remove('page-enter');
+  content.classList.add('page-leave');
+  window.setTimeout(() => {
+    render();
+    content.classList.remove('page-leave');
+    content.classList.add('page-enter');
+    window.setTimeout(() => content.classList.remove('page-enter'), 360);
+  }, 130);
+}
 // Keep refraction work close to the viewport, including after client-side navigation.
 const queued = new Set();
 let frame = 0;
@@ -134,19 +146,17 @@ async function navigate(url, push) {
     const page = await readPage(url.pathname);
     if (current !== sequence) return;
     if (push) history.pushState({}, '', url);
-    document.title = page.title;
-    main.classList.toggle('project-page', url.pathname === routes[1]);
-    for (const link of document.querySelectorAll('.site-nav a')) {
-      if (link.pathname === url.pathname) link.setAttribute('aria-current','page');
-      else link.removeAttribute('aria-current');
-    }
-    content.innerHTML = page.html;
-    window.scrollTo(0,0);
-    watchEffects();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      content.getAnimations().forEach(animation => animation.cancel());
-      content.animate([{transform:'translateY(8px)'},{transform:'translateY(0)'}],{duration:220,easing:'ease-out'});
-    }
+    animatePage(() => {
+      document.title = page.title;
+      main.classList.toggle('project-page', url.pathname === routes[1]);
+      for (const link of document.querySelectorAll('.site-nav a')) {
+        if (link.pathname === url.pathname) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+      content.innerHTML = page.html;
+      window.scrollTo({top:0,left:0,behavior:'instant'});
+      watchEffects();
+    });
   } catch {
     if (current === sequence) location.assign(url.href);
   }
