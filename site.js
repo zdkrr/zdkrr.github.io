@@ -63,6 +63,7 @@ document.addEventListener('click', event => {
 
 const main = one('main');
 const content = one('#page-content');
+const initialHome = {title: document.title, html: content.innerHTML};
 const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)');
 function updateNavIndicator() {
   const nav = document.querySelector('.site-nav');
@@ -139,6 +140,7 @@ for (const el of document.querySelectorAll('.site-nav a, head link[href]')) {
 const pages = new Map();
 let sequence = 0;
 function readPage(path) {
+  if (path === routes[0]) return Promise.resolve(initialHome);
   if (!pages.has(path)) {
     const requestUrl = path + (path.includes('?') ? '&' : '?') + 'nav=' + Date.now();
     const request = fetch(requestUrl, {cache:'no-store'}).then(async response => {
