@@ -140,7 +140,8 @@ const pages = new Map();
 let sequence = 0;
 function readPage(path) {
   if (!pages.has(path)) {
-    const request = fetch(path).then(async response => {
+    const requestUrl = path + (path.includes('?') ? '&' : '?') + 'nav=' + Date.now();
+    const request = fetch(requestUrl, {cache:'no-store'}).then(async response => {
       if (!response.ok) throw Error(response.status);
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
       const body = doc.querySelector('#page-content');
