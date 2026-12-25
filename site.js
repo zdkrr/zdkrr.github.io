@@ -167,7 +167,7 @@ async function navigate(url, push) {
         if (link.pathname === url.pathname) link.setAttribute('aria-current','page');
         else link.removeAttribute('aria-current');
       }
-      content.innerHTML = page.html;
+      content.innerHTML = page.html.replace(/\s*ion>\s*(?=<section)/g, '');
       updateNavIndicator();
       window.scrollTo({top:0,left:0,behavior:'instant'});
       watchEffects();
