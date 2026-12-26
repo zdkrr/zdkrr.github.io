@@ -394,3 +394,9 @@ main:has(.game) footer{display:none}
 .project-list .project-item:has(.release-picker > button[aria-expanded="true"]){z-index:100}
 .project-list .release-picker{position:relative;z-index:101}
 .project-list .release-platforms[role]{position:absolute;right:0;bottom:calc(100% + .45rem);z-index:110;box-shadow:0 12px 28px #08001280,inset 0 1px 0 #ffffff35}
+
+/* Deeper liquid-glass volume */
+[data-glass]{--glass-depth:38;--glass-bezel:25;--glass-rainbow:5;--glass-zoom:1.06;--glass-light:330;--glass-rim:.92;--glass-shine:.2;--glass-side:.15;--glass-back:.54}
+[data-glass="button"],[data-glass="menu"]{box-shadow:inset 0 1px 0 #ffffff45,inset 0 -2px 5px #08001245,inset 8px 0 18px #ffffff0b,0 10px 24px #08001255}
+[data-glass="button"]:hover,[data-glass="menu"]:hover{box-shadow:inset 0 1px 0 #ffffff65,inset 0 -3px 7px #08001255,inset 10px 0 22px #ffffff12,0 14px 30px #08001270}
+.section-backdrop[data-glass]{--glass-depth:22;--glass-bezel:22;--glass-rainbow:2.5;--glass-zoom:1.02;--glass-light:320;opacity:.92}
