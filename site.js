@@ -191,6 +191,16 @@ async function navigate(url, push) {
     if (current === sequence) location.assign(url.href);
   }
 }
+function closeOpenMenus() {
+  for (const button of document.querySelectorAll('.release-picker > button[aria-expanded="true"]')) {
+    button.setAttribute('aria-expanded', 'false');
+    const menu = button.parentElement?.querySelector('.release-platforms');
+    if (menu) menu.hidden = true;
+  }
+}
+document.querySelector('.site-nav')?.addEventListener('click', event => {
+  if (event.target.closest('a')) closeOpenMenus();
+}, true);
 document.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link || link.origin !== location.origin || !routes.includes(link.pathname)
