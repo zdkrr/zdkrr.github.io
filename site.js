@@ -116,7 +116,9 @@ function disposeContentGlass() {
     try { LiquidGlass?.glass?.remove(el); } catch {}
     el.removeAttribute('data-glass');
   }
-  for (const layer of content.querySelectorAll('lg-layer')) layer.remove();
+  for (const layer of document.querySelectorAll('lg-layer')) {
+    if (!layer.closest('.topbar')) layer.remove();
+  }
 }
 function nextEffect() {
   frame = 0;
@@ -195,6 +197,7 @@ async function navigate(url, push) {
       window.scrollTo({top:0,left:0,behavior:'instant'});
       watchEffects();
       cleanSectionArtifacts();
+      window.setTimeout(disposeContentGlass, 0);
       setTimeout(cleanSectionArtifacts, 420);
     });
   } catch {
