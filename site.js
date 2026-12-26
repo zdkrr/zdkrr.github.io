@@ -106,8 +106,17 @@ function mountEffect(el) {
   queued.delete(el);
   if (!el.isConnected || el.hasAttribute('data-glass')) return;
   nearScreen.unobserve(el);
-  // The library's MutationObserver mounts the effect when this attribute appears.
+  // Keep the content on the stable CSS glass fallback. The Liquid Glass runtime
+  // stays enabled for the persistent top bar and control buttons only.
+  if (el.closest('#page-content')) return;
   el.dataset.glass = el.dataset.effect;
+}
+function disposeContentGlass() {
+  for (const el of content.querySelectorAll('[data-glass]')) {
+    try { LiquidGlass?.glass?.remove(el); } catch {}
+    el.removeAttribute('data-glass');
+  }
+  for (const layer of content.querySelectorAll('lg-layer')) layer.remove();
 }
 function nextEffect() {
   frame = 0;
@@ -180,6 +189,7 @@ async function navigate(url, push) {
         if (link.pathname === url.pathname) link.setAttribute('aria-current','page');
         else link.removeAttribute('aria-current');
       }
+      disposeContentGlass();
       content.innerHTML = page.html.replace(/\s*ion>\s*(?=<section)/g, '');
       updateNavIndicator();
       window.scrollTo({top:0,left:0,behavior:'instant'});
