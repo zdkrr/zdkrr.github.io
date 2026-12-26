@@ -208,12 +208,6 @@ function closeOpenMenus() {
 document.querySelector('.site-nav')?.addEventListener('click', event => {
   if (event.target.closest('a')) closeOpenMenus();
 }, true);
-document.addEventListener('click', event => {
-  const link = event.target.closest('a');
-  if (!link || link.origin !== location.origin || !routes.includes(link.pathname)
-      || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  if (location.pathname !== link.pathname) navigate(new URL(link.href), true);
-  else window.scrollTo(0,0);
-});
+// Internal navigation uses normal document loads so each page starts with a clean glass layer.
+
 window.addEventListener('popstate', () => navigate(new URL(location.href), false));
