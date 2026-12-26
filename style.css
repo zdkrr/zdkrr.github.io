@@ -328,8 +328,10 @@ input,.save{width:100%;padding:.9rem 1rem;border-radius:1rem;border:1px solid #f
 .project-item{
   display:grid;
   grid-template-columns:3rem minmax(0,1fr) auto;
-  align-items:center;
-  gap:.7rem;
+  grid-template-rows:auto auto;
+  align-items:start;
+  align-self:start;
+  gap:.45rem .7rem;
   padding:.78rem;
   border-radius:1.35rem;
   background:linear-gradient(120deg,#fff1,#130a253d);
@@ -407,5 +409,5 @@ main:has(.game) footer{display:none}
 .project-meta{grid-column:2 / 3;min-width:0;margin-top:-.28rem}
 .project-type{display:inline-flex;align-items:center;padding:.16rem .48rem;border:1px solid #ffffff25;border-radius:.7rem;background:#ffffff12;color:#f5dcff;font-size:.68rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
 .project-meta p{margin:.28rem 0 0;color:#eadcf5c7;font-size:.73rem;line-height:1.32}
-.project-item .release-picker{grid-column:3;grid-row:1 / span 2;align-self:center}
+.project-item .release-picker{grid-column:3;grid-row:1 / span 2;align-self:start}
 @media(max-width:480px){.project-meta{grid-column:2 / 3}.project-meta p{font-size:.7rem}.project-type{font-size:.62rem}.project-item .release-picker{grid-row:1 / span 2}}
