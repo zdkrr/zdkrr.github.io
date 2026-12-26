@@ -383,10 +383,10 @@ main:has(.game) footer{display:none}
 .site-nav a[aria-current="page"]{background:transparent;box-shadow:none;color:#fff;transform:translateY(-1px)}
 .site-nav a:hover,.site-nav a:focus-visible{color:#fff;transform:translateY(-1px)}
 #page-content{will-change:transform,opacity}
-#page-content.page-leave{opacity:0;transform:translateY(8px) scale(.985);filter:blur(2px);transition:opacity .13s ease,transform .13s ease,filter .13s ease}
+#page-content.page-leave{opacity:0;transform:translateY(8px) scale(.985);transition:opacity .13s ease,transform .13s ease}
 #page-content.page-enter{animation:page-enter .36s cubic-bezier(.22,.8,.25,1) both}
-@keyframes page-enter{from{opacity:0;transform:translateY(-8px) scale(.985);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@media(prefers-reduced-motion:reduce){.topbar,.site-nav::after{transition:none!important}#page-content.page-leave{opacity:1;transform:none;filter:none}}
+@keyframes page-enter{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.topbar,.site-nav::after{transition:none!important}#page-content.page-leave{opacity:1;transform:none}}
 
 /* Keep project platform menus above neighbouring cards and buttons */
 .project-list{position:relative;z-index:1}
