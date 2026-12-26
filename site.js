@@ -89,17 +89,11 @@ function updateNavIndicator() {
 }
 window.addEventListener('resize', updateNavIndicator, {passive:true});
 function animatePage(render) {
-  if (prefersReduced.matches) { render(); return; }
-  content.classList.remove('page-enter');
-  content.classList.add('page-leave');
-  window.setTimeout(() => {
-    render();
-    content.classList.remove('page-leave');
-    content.classList.add('page-enter');
-    window.setTimeout(() => content.classList.remove('page-enter'), 360);
-  }, 130);
-}
-// Keep refraction work close to the viewport, including after client-side navigation.
+  // Avoid applying a filter to the whole page during client-side swaps.
+  // The persistent glass navigation supplies the motion cue without blurring content.
+  content.classList.remove('page-leave','page-enter');
+  render();
+}// Keep refraction work close to the viewport, including after client-side navigation.
 const queued = new Set();
 let frame = 0;
 function mountEffect(el) {
