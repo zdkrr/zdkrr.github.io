@@ -132,21 +132,7 @@ function watchEffects() {
   queued.clear();
   content.querySelectorAll('[data-effect]').forEach(el => nearScreen.observe(el));
 }
-// Make a menu usable even when the visitor jumps to it before the queue catches up.
-function prepareMenu(event) {
-  const el = event.target.closest('[data-effect="menu"]');
-  if (el) mountEffect(el);
-}
-content.addEventListener('pointerdown', prepareMenu, true);
-content.addEventListener('focusin', prepareMenu, true);
-content.addEventListener('click', event => {
-  const pending = event.target.closest('[data-effect="menu"]:not([data-glass]) > button');
-  if (!pending) return;
-  prepareMenu(event);
-  event.preventDefault();
-  event.stopPropagation();
-  queueMicrotask(() => pending.click());
-}, true);
+// Plain menu behavior keeps project links independent from the optional glass runtime.
 watchEffects();
 updateNavIndicator();
 // Resolve persistent links once so history changes work under any repository name.
@@ -190,6 +176,7 @@ async function navigate(url, push) {
       updateNavIndicator();
       window.scrollTo({top:0,left:0,behavior:'instant'});
       watchEffects();
+      initPlainMenus(content);
       cleanSectionArtifacts();
       window.setTimeout(disposeContentGlass, 0);
       setTimeout(cleanSectionArtifacts, 420);
@@ -205,6 +192,30 @@ function closeOpenMenus() {
     if (menu) menu.hidden = true;
   }
 }
+function initPlainMenus(root=document) {
+  root.querySelectorAll('.release-picker > button').forEach(button => {
+    const menu = button.parentElement?.querySelector('.release-platforms');
+    if (!menu || button.dataset.menuReady) return;
+    button.dataset.menuReady = '1';
+    menu.hidden = true;
+    menu.setAttribute('role','menu');
+    menu.querySelectorAll('a').forEach(link => link.setAttribute('role','menuitem'));
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const open = button.getAttribute('aria-expanded') === 'true';
+      closeOpenMenus();
+      if (!open) {
+        button.setAttribute('aria-expanded','true');
+        menu.hidden = false;
+      }
+    });
+  });
+}
+document.addEventListener('click', event => {
+  if (!event.target.closest('.release-picker')) closeOpenMenus();
+});
+initPlainMenus();
 document.querySelector('.site-nav')?.addEventListener('click', event => {
   if (event.target.closest('a')) closeOpenMenus();
 }, true);
