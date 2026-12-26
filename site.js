@@ -64,6 +64,13 @@ document.addEventListener('click', event => {
 const main = one('main');
 const content = one('#page-content');
 const initialHome = {title: document.title, html: content.innerHTML};
+function cleanSectionArtifacts() {
+  for (const node of [...content.childNodes]) {
+    if (node.nodeType === Node.TEXT_NODE && node.textContent.includes('ion>')) node.remove();
+  }
+}
+new MutationObserver(cleanSectionArtifacts).observe(content, {childList:true});
+cleanSectionArtifacts();
 const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)');
 function updateNavIndicator() {
   const nav = document.querySelector('.site-nav');
@@ -171,6 +178,8 @@ async function navigate(url, push) {
       updateNavIndicator();
       window.scrollTo({top:0,left:0,behavior:'instant'});
       watchEffects();
+      cleanSectionArtifacts();
+      setTimeout(cleanSectionArtifacts, 420);
     });
   } catch {
     if (current === sequence) location.assign(url.href);
