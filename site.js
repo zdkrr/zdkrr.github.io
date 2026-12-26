@@ -65,12 +65,18 @@ const main = one('main');
 const content = one('#page-content');
 const initialHome = {title: document.title, html: content.innerHTML};
 function cleanSectionArtifacts() {
-  for (const node of [...content.childNodes]) {
-    if (node.nodeType === Node.TEXT_NODE && node.textContent.includes('ion>')) node.remove();
+  const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+  const stale = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.textContent.includes('ion>')) stale.push(node);
   }
+  for (const textNode of stale) textNode.remove();
 }
-new MutationObserver(cleanSectionArtifacts).observe(content, {childList:true});
+new MutationObserver(cleanSectionArtifacts).observe(content, {childList:true,subtree:true});
 cleanSectionArtifacts();
+const artifactSweep = setInterval(cleanSectionArtifacts, 300);
+window.addEventListener('pagehide', () => clearInterval(artifactSweep), {once:true});
 const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)');
 function updateNavIndicator() {
   const nav = document.querySelector('.site-nav');
