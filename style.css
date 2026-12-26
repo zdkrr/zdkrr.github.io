@@ -400,3 +400,12 @@ main:has(.game) footer{display:none}
 [data-glass="button"],[data-glass="menu"]{box-shadow:inset 0 1px 0 #ffffff45,inset 0 -2px 5px #08001245,inset 8px 0 18px #ffffff0b,0 10px 24px #08001255}
 [data-glass="button"]:hover,[data-glass="menu"]:hover{box-shadow:inset 0 1px 0 #ffffff65,inset 0 -3px 7px #08001255,inset 10px 0 22px #ffffff12,0 14px 30px #08001270}
 .section-backdrop[data-glass]{--glass-depth:22;--glass-bezel:22;--glass-rainbow:2.5;--glass-zoom:1.02;--glass-light:320;opacity:.92}
+
+/* Project descriptions and type labels */
+.project-item{align-items:start}
+.project-item h3{align-self:center}
+.project-meta{grid-column:2 / 3;min-width:0;margin-top:-.28rem}
+.project-type{display:inline-flex;align-items:center;padding:.16rem .48rem;border:1px solid #ffffff25;border-radius:.7rem;background:#ffffff12;color:#f5dcff;font-size:.68rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.project-meta p{margin:.28rem 0 0;color:#eadcf5c7;font-size:.73rem;line-height:1.32}
+.project-item .release-picker{grid-column:3;grid-row:1 / span 2;align-self:center}
+@media(max-width:480px){.project-meta{grid-column:2 / 3}.project-meta p{font-size:.7rem}.project-type{font-size:.62rem}.project-item .release-picker{grid-row:1 / span 2}}
