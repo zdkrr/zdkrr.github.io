@@ -362,6 +362,28 @@ main:has(.game) footer{display:none}
 .game{--section-border:#86aeff8c;--panel-tint:#304ff321;text-align:center;padding:1.6rem 1.3rem 2rem}
 .game-art{height:clamp(11rem,32vh,16rem);display:grid;place-items:center;background:center / contain no-repeat url(projects/sigil.svg),radial-gradient(ellipse closest-side,#3957f04d,transparent)}
 .game-art img{border-radius:1.2rem;box-shadow:0 6px 36px #2865ff61}
+.beat-empire-art{
+  background:
+    radial-gradient(circle at 30% 25%,#ffe47a 0 7%,transparent 8%),
+    radial-gradient(circle at 72% 68%,#ff6a8f 0 9%,transparent 10%),
+    linear-gradient(135deg,#171548,#6336c8 48%,#ff4f91);
+  border-radius:1.2rem;
+  box-shadow:0 6px 36px #8e4dff61;
+}
+.beat-empire-art span{
+  display:grid;
+  place-items:center;
+  width:5.5rem;
+  height:5.5rem;
+  border:2px solid #ffffff99;
+  border-radius:1.4rem;
+  color:#fff;
+  font-size:1.45rem;
+  font-weight:850;
+  letter-spacing:-.08em;
+  background:#ffffff18;
+  box-shadow:inset 0 1px 0 #ffffff55,0 8px 24px #12051e55;
+}
 .game h2{margin:.5rem 0;font-size:clamp(1.5rem,5vw,2rem)}
 .game p{max-width:23rem;line-height:1.6;color:#eee6ffde;margin:0 auto 1.4rem}
 .play{display:inline-flex;gap:.55rem;align-items:center;justify-content:center;min-height:3.2rem;width:min(16rem,100%);border-radius:2rem;font-weight:800;--glass-tint:#5364da61;background:#8299ff40;box-shadow:inset 0 1px 2px #fff5}
