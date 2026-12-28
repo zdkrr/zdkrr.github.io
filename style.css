@@ -483,6 +483,17 @@ main:has(.game) footer{display:none}
   .orb:hover,.play:hover,.release-picker>button:hover,.release-source:hover{transform:translateY(-2px) scale(1.02)}
   .site-nav a:hover,.site-nav a:focus-visible{transform:translateY(-1px)}
 }
+.release-menu-floating[role]{
+  position:fixed!important;
+  top:50vh!important;
+  left:50vw!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:min(19rem,calc(100vw - 2rem));
+  transform:translate(-50%,-50%)!important;
+  z-index:9999!important;
+  animation:menu-pop .22s cubic-bezier(.2,.8,.2,1) both;
+}
 @media(prefers-reduced-motion:reduce){
   .profile-hero,.project-hero,.section{animation:none}
   .row,.project-item,.release,.orb,.play,.release-picker>button,.release-source,.site-nav a{transition:none}
