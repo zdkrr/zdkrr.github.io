@@ -188,8 +188,16 @@ async function navigate(url, push) {
 function closeOpenMenus() {
   for (const button of document.querySelectorAll('.release-picker > button[aria-expanded="true"]')) {
     button.setAttribute('aria-expanded', 'false');
-    const menu = button.parentElement?.querySelector('.release-platforms');
-    if (menu) menu.hidden = true;
+    const menu = button._plainMenu;
+    if (!menu) continue;
+    menu.hidden = true;
+    const marker = button._plainMenuMarker;
+    if (marker?.parentNode) {
+      marker.parentNode.insertBefore(menu, marker);
+      marker.remove();
+    }
+    button._plainMenuMarker = null;
+    menu.classList.remove('release-menu-floating');
   }
 }
 function initPlainMenus(root=document) {
@@ -197,6 +205,7 @@ function initPlainMenus(root=document) {
     const menu = button.parentElement?.querySelector('.release-platforms');
     if (!menu || button.dataset.menuReady) return;
     button.dataset.menuReady = '1';
+    button._plainMenu = menu;
     menu.hidden = true;
     menu.setAttribute('role','menu');
     menu.querySelectorAll('a').forEach(link => link.setAttribute('role','menuitem'));
@@ -206,6 +215,13 @@ function initPlainMenus(root=document) {
       const open = button.getAttribute('aria-expanded') === 'true';
       closeOpenMenus();
       if (!open) {
+        if (button.closest('.release') && !button._plainMenuMarker) {
+          const marker = document.createComment('release-menu-anchor');
+          menu.parentNode.insertBefore(marker, menu);
+          button._plainMenuMarker = marker;
+          document.body.appendChild(menu);
+          menu.classList.add('release-menu-floating');
+        }
         button.setAttribute('aria-expanded','true');
         menu.hidden = false;
       }
