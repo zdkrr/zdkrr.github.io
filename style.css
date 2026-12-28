@@ -70,8 +70,10 @@ header p{font-size:1.03rem;font-weight:550;margin:0;color:#f5eaffc4}
 .socials img{width:49%;height:49%;filter:brightness(0) invert(1);object-fit:contain}
 .site-nav{
   display:grid;
-  grid-template-columns:repeat(3,auto);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:.25rem;
+  width:18rem;
+  max-width:100%;
   padding:4px;
   border-radius:2rem;
   background:#ffffff0b;
@@ -81,14 +83,16 @@ header p{font-size:1.03rem;font-weight:550;margin:0;color:#f5eaffc4}
 .site-nav a{
   display:grid;
   place-items:center;
-  min-width:5.5rem;
+  width:100%;
+  min-width:0;
   min-height:2.3rem;
   padding:.25rem .7rem;
   border-radius:2rem;
   color:#e4d1f4;
   font-size:.93rem;
   font-weight:700;
-  transition:color .26s ease,background-color .26s ease,box-shadow .26s ease;
+  white-space:nowrap;
+  transition:color .26s ease,background-color .26s ease,box-shadow .26s ease,transform .26s ease;
 }
 .site-nav a[aria-current="page"]{color:#fff;background:#e6c8ff23;box-shadow:inset 0 0 0 1px #fff1}
 .profile-hero{
@@ -412,6 +416,33 @@ main:has(.game) footer{display:none}
 .project-list .project-item:has(.release-picker > button[aria-expanded="true"]){z-index:100}
 .project-list .release-picker{position:relative;z-index:101}
 .project-list .release-platforms[role]{position:absolute;right:0;bottom:calc(100% + .45rem);z-index:110;box-shadow:0 12px 28px #08001280,inset 0 1px 0 #ffffff35}
+.release-picker .release-platforms[role]{
+  animation:menu-pop .22s cubic-bezier(.2,.8,.2,1) both;
+}
+.release:has(.release-picker .release-platforms[role]:not([hidden])) .release-picker::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:190;
+  pointer-events:none;
+  background:#08001245;
+  -webkit-backdrop-filter:blur(5px) saturate(115%);
+  backdrop-filter:blur(5px) saturate(115%);
+}
+.release .release-picker .release-platforms[role]{
+  position:fixed;
+  top:50%;
+  right:auto;
+  bottom:auto;
+  left:50%;
+  width:min(19rem,calc(100vw - 2rem));
+  transform:translate(-50%,-50%);
+  z-index:200;
+  padding:.6rem;
+  border:1px solid #ffffff35;
+  background:linear-gradient(145deg,#32154eeF,#160d2bed);
+  box-shadow:0 24px 70px #080012aa,inset 0 1px 0 #ffffff45;
+}
 
 /* Deeper liquid-glass volume */
 [data-glass]{--glass-depth:38;--glass-bezel:25;--glass-rainbow:5;--glass-zoom:1.06;--glass-light:330;--glass-rim:.92;--glass-shine:.2;--glass-side:.15;--glass-back:.54}
@@ -427,3 +458,31 @@ main:has(.game) footer{display:none}
 .project-meta p{margin:.28rem 0 0;color:#eadcf5c7;font-size:.73rem;line-height:1.32}
 .project-item .release-picker{grid-column:3;grid-row:1 / span 2;align-self:start}
 @media(max-width:480px){.project-meta{grid-column:2 / 3}.project-meta p{font-size:.7rem}.project-type{font-size:.62rem}.project-item .release-picker{grid-row:1 / span 2}}
+
+/* Stable glass motion without the runtime layer */
+@keyframes glass-rise{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes menu-pop{
+  from{opacity:0;transform:translate(-50%,-46%) scale(.94)}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+.profile-hero,.project-hero,.section{
+  animation:glass-rise .6s cubic-bezier(.2,.75,.2,1) both;
+}
+.section:nth-of-type(2){animation-delay:.06s}
+.section:nth-of-type(3){animation-delay:.12s}
+.section:nth-of-type(4){animation-delay:.18s}
+.row,.project-item,.release,.orb,.play,.release-picker>button,.release-source{
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,background-color .28s ease;
+}
+@media(hover:hover){
+  .row:hover,.project-item:hover,.release:hover{transform:translateY(-3px)}
+  .orb:hover,.play:hover,.release-picker>button:hover,.release-source:hover{transform:translateY(-2px) scale(1.02)}
+  .site-nav a:hover,.site-nav a:focus-visible{transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .profile-hero,.project-hero,.section{animation:none}
+  .row,.project-item,.release,.orb,.play,.release-picker>button,.release-source,.site-nav a{transition:none}
+}
