@@ -416,7 +416,7 @@ main:has(.game) footer{display:none}
 .project-list .project-item:has(.release-picker > button[aria-expanded="true"]){z-index:100}
 .project-list .release-picker{position:relative;z-index:101}
 .project-list .release-platforms[role]{position:absolute;right:0;bottom:calc(100% + .45rem);z-index:110;box-shadow:0 12px 28px #08001280,inset 0 1px 0 #ffffff35}
-.release-picker .release-platforms[role]{
+.release .release-picker .release-platforms[role]{
   animation:menu-pop .22s cubic-bezier(.2,.8,.2,1) both;
 }
 .release:has(.release-picker .release-platforms[role]:not([hidden])) .release-picker::before{
