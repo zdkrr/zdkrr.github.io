@@ -498,3 +498,21 @@ main:has(.game) footer{display:none}
   .profile-hero,.project-hero,.section{animation:none}
   .row,.project-item,.release,.orb,.play,.release-picker>button,.release-source,.site-nav a{transition:none}
 }
+
+/* Modal layer for the detached release menu */
+body:has(.release-menu-floating[role]:not([hidden]))::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9998;
+  pointer-events:auto;
+  background:rgba(7,0,18,.38);
+  animation:menu-backdrop-in .2s ease both;
+}
+@keyframes menu-backdrop-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+.release-menu-floating[role]{
+  box-shadow:0 28px 80px #05000eaa,inset 0 1px 0 #ffffff55,inset 0 -12px 24px #08001245;
+}
